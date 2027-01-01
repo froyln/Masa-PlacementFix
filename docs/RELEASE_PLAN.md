@@ -1,5 +1,7 @@
 # First release plan — v0.1.0
 
+> Written for the LiteLoader version, which is on the `liteloader` branch.
+
 ## Scope
 
 Create a Minecraft 1.12.2 LiteLoader companion mod correcting Tweakeroo block placement around liquids to follow a specific newer Tweakeroo implementation where 1.12.2 permits it.

@@ -1,75 +1,51 @@
-buildscript {
-    repositories {
-        mavenCentral()
-        maven { url = 'https://maven.minecraftforge.net' }
-        maven { url = 'https://repo.spongepowered.org/maven' }
-    }
-    dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
-        classpath 'org.spongepowered:mixingradle:0.6-SNAPSHOT'
-    }
+plugins {
+    id 'fabric-loom' version '1.18-SNAPSHOT'
+    id 'ploceus' version '1.18-SNAPSHOT'
 }
-
-apply plugin: 'net.minecraftforge.gradle.liteloader'
-apply plugin: 'org.spongepowered.mixin'
 
 group = 'dev.masabehavior'
-version = '0.1.0'
-
-sourceCompatibility = targetCompatibility = '1.8'
-
-minecraft {
-    version = '1.12.2'
-    mappings = 'stable_39'
-}
-
-def instanceModsDir = file(project.findProperty('instanceModsDir') ?: "${System.getProperty('user.home')}/.local/share/PrismLauncher/instances/1.12.2-ai-masabehavior/minecraft/mods/1.12.2")
-def tweakerooJar = new File(instanceModsDir, 'tweakeroo-liteloader-1.12.2-0.31.0.litemod')
-def malilibJar = new File(instanceModsDir, 'malilib-liteloader-1.12.2-0.54.0.litemod')
-
-if (!tweakerooJar.isFile() || !malilibJar.isFile()) {
-    throw new GradleException("Expected Tweakeroo 0.31.0 and MaLiLib 0.54.0 in ${instanceModsDir}; set -PinstanceModsDir if needed")
-}
-
-def stageForDeobfuscation = { File inputFile, String artifact, String version ->
-    def path = file("$buildDir/local-maven/dev/masa/$artifact/$version")
-    path.mkdirs()
-    copy {
-        from inputFile
-        into path
-        rename { "${artifact}-${version}.jar" }
-    }
-    new File(path, "${artifact}-${version}.pom").text = """<project><modelVersion>4.0.0</modelVersion><groupId>dev.masa</groupId><artifactId>${artifact}</artifactId><version>${version}</version></project>"""
-}
-stageForDeobfuscation(tweakerooJar, 'tweakeroo', '0.31.0')
-stageForDeobfuscation(malilibJar, 'malilib', '0.54.0')
+version = '2.0.0'
+base.archivesName = 'masaplacement-ornithe-1.12.2'
 
 repositories {
-    maven { url uri("$buildDir/local-maven") }
-}
-
-dependencies {
-    deobfCompile 'dev.masa:tweakeroo:0.31.0'
-    deobfCompile 'dev.masa:malilib:0.54.0'
-}
-
-sourceSets.main.refMap = 'mixins.masaplacement.refmap.json'
-
-mixin {
-    defaultObfuscationEnv notch
-}
-
-litemod {
-    json {
-        name = 'masaplacementfix'
-        displayName = 'Masa-PlacementFix'
-        mcversion = '1.12.2'
-        dependsOn = ['tweakeroo', 'malilib']
-        mixinConfigs += 'mixins.masaplacement.json'
+    // MaLiLib and Litematica are only on masa's site, which is not a Maven repository
+    exclusiveContent {
+        forRepository {
+            ivy {
+                url = 'https://masa.dy.fi/mcmods'
+                patternLayout { artifact '[module]/[module]-[revision].jar' }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup 'masa' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
     }
 }
 
-jar {
-    archiveName = 'Masa-PlacementFix.litemod'
-    from litemod.outputs
+// masa's Ornithe mods use the names of generation 1
+ploceus.setIntermediaryGeneration(1)
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.12.2'
+    modImplementation 'net.fabricmc:fabric-loader:0.19.3'
+    exceptions ploceus.raven('1')
+    signatures ploceus.sparrow('1')
+    mappings ploceus.featherMappings('31')
+    ploceus.dependOsl('0.16.3')
+    modImplementation 'masa:malilib:ornithe-1.12.2-0.60.2'
+    modCompileOnly 'maven.modrinth:t5wuYk45:S5EtBWlf' // Tweakeroo 0.40.1
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
 }

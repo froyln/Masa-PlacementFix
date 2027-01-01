@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "masaplacement",
+  "version": "${version}",
+  "name": "Masa-PlacementFix",
+  "description": "Restores the old flexible placement hit positions in Tweakeroo",
+  "authors": [
+    "froyln"
+  ],
+  "environment": "client",
+  "mixins": [
+    {
+      "config": "mixins.masaplacement.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "minecraft": "1.12.x",
+    "osl-entrypoints": "*",
+    "malilib": ">=0.60.2",
+    "tweakeroo": ">=0.40.1"
+  }
+}

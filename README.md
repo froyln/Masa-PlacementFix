@@ -8,13 +8,25 @@ The fix has been confirmed in game with the versions listed below. It applies au
 
 ## Requirements
 
-- Minecraft **1.12.2**
-- LiteLoader for **1.12.2**
-- Tweakeroo **0.31.0**
-- MaLiLib **0.54.0**
+- Minecraft **1.12.2** with [Ornithe](https://ornithemc.net/) (Fabric Loader)
+- [Ornithe Standard Libraries](https://modrinth.com/mod/osl)
+- Tweakeroo **0.40.1** for Ornithe
+- MaLiLib **0.60.2** for Ornithe
+
+The LiteLoader version is on the [`liteloader`](../../tree/liteloader) branch and is no longer developed.
 
 ## Installation
 
-1. Install LiteLoader, Tweakeroo, and MaLiLib for the versions above.
-2. Place `Masa-PlacementFix.litemod` in your Minecraft instance's `mods/1.12.2/` folder.
+1. Install Ornithe, Ornithe Standard Libraries, Tweakeroo, and MaLiLib for the versions above.
+2. Place `masaplacement-ornithe-1.12.2-<version>.jar` in your Minecraft instance's `mods/` folder.
 3. Start Minecraft and use Tweakeroo placement as usual.
+
+## Building
+
+Use JDK 25:
+
+```bash
+./gradlew build
+```
+
+The mod is written to `build/libs/masaplacement-ornithe-1.12.2-<version>.jar`.

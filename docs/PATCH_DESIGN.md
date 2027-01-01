@@ -1,5 +1,7 @@
 # Placement patch investigation
 
+> Written for the LiteLoader version, which is on the `liteloader` branch.
+
 ## Scope and evidence
 
 Target artifact: installed `tweakeroo-liteloader-1.12.2-0.31.0.litemod` (metadata says Tweakeroo 0.31.0, Minecraft 1.12.2, depends on MaLiLib). The installed `PlacementTweaks` bytecode was inspected with `javap`; the companion MaLiLib 0.54.0 `PlacementUtils.isReplaceable(World, BlockPos, boolean)` bytecode was also inspected.

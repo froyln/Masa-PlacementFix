@@ -1,5 +1,7 @@
 # Project context
 
+> Written for the LiteLoader version, which is on the `liteloader` branch.
+
 ## Goal
 
 Create a Minecraft 1.12.2 LiteLoader companion mod that corrects Tweakeroo block placement around liquids using relevant newer Tweakeroo placement behavior.
